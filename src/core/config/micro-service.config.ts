@@ -1,11 +1,12 @@
 import { MicroserviceOptions, Transport } from '@nestjs/microservices'
+import { APP } from 'src/shared/constants'
 
 export function getMicroServiceConfig(): MicroserviceOptions {
 	return {
 		transport: Transport.GRPC,
 		options: {
-			package: 'auth.v1',
-			protoPath: 'node_modules/@nh-kino/contracts/proto/auth.proto',
+			package: APP.packageMicroService,
+			protoPath: APP.protoUrl,
 			url: 'localhost:50051',
 			loader: {
 				keepCase: false,
